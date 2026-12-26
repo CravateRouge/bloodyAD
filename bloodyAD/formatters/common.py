@@ -9,7 +9,7 @@ class DNBinary:
     def __init__(self, data=None):
         if not data:
             return
-        data = data.decode("utf-8").split(":")
+        data = data.decode("utf-8").split(":", 3)
         if len(data) != 4 or data[0] != "B":
             raise TypeError("can't convert str to DN-Binary")
         self.count = int(data[1])
